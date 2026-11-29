@@ -31,15 +31,14 @@
   --shadow-glow-sm: 0 0 0 1px rgb(255 0 127 / 0.3), 0 6px 20px -8px rgb(255 0 127 / 0.55);
   --shadow-panel: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 20px 50px -24px rgb(0 0 0 / 0.8);
 
-  --animate-nrtw-pulse: nrtw-pulse 2.6s ease-in-out infinite;
   --animate-marquee: bp-marquee 48s linear infinite;
   --animate-ring: bp-pulse-ring 1.8s ease-out infinite;
   --animate-float: bp-float 6s ease-in-out infinite;
 }
 
 @theme inline {
-  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -84,8 +83,10 @@
 
   a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
+  /* Native smooth scrolling only where Lenis is not running (touch devices, /app, /login). Lenis adds
+     the `lenis` class to <html> and writes scroll positions itself; CSS smoothing would fight it. */
   @media (prefers-reduced-motion: no-preference) {
-    html { scroll-behavior: smooth; }
+    html:not(.lenis) { scroll-behavior: smooth; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -205,15 +206,6 @@
   .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
   .scrollbar-thin::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.18); border-radius: 999px; }
 
-  /* Diagonal neon stripe used by the NRTW banner and section. */
-  .nrtw-stripe {
-    background-image: repeating-linear-gradient(
-      -45deg,
-      rgb(255 0 127 / 0.12) 0 12px,
-      transparent 12px 24px
-    );
-  }
-
   /* Load-time entrance for above-the-fold copy. Pure CSS so the hero paints before any JavaScript runs;
      `.enter-1` … `.enter-4` stagger siblings. Reduced motion collapses the animation via the global rule. */
   .enter {
@@ -252,11 +244,6 @@
   100% { transform: scale(1.6); opacity: 0; }
 }
 
-@keyframes nrtw-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(255 0 127 / 0.0), 0 0 24px -6px rgb(255 0 127 / 0.35); }
-  50% { box-shadow: 0 0 0 1px rgb(255 0 127 / 0.35), 0 0 36px -4px rgb(255 0 127 / 0.7); }
-}
-
 @keyframes bp-marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -265,4 +252,109 @@
 @keyframes bp-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
+}
+
+/* ───────────────────────── Circle fill (buttons) ─────────────────────────
+   Hover effect for any element with data-circle-fill="primary" | "secondary" | "ghost" | "icon".
+   One global listener (<CircleFill /> in src/components/ui/circle-fill.tsx, mounted in the root layout)
+   injects <span data-cf-clip><span data-cf-dot></span></span> as the host's first child on the first
+   mouse hover and grows the dot from the cursor's entry point with GSAP (0.8 s, expo.out), then shrinks
+   it toward the exit point. While the mouse is over the host it carries data-cf-active; from the entry
+   until the dot has fully shrunk again it carries data-cf-live.
+
+   Layering: the host is an isolated stacking context, so the clip (z-index -1) paints above the host's
+   own background and border but below its label and icons; nothing needs overflow: hidden on the host,
+   so badges may overhang it.
+
+   Contrast: the label switches to the variant's --cf-label in the same frame the fill starts (no colour
+   transition) and keeps it until the dot is gone, and every --cf-label holds at least 4.5:1 against both
+   the resting background and the fill, so a half-covered label is legible at every moment of the sweep:
+   white on pink-strong 4.8:1 and on pink-deep 6.6:1 (primary, secondary); white on the white/10 fill over
+   black 17:1 (ghost, icon).
+
+   Hover classes on a host: write background and border hovers as `not-data-cf-active:hover:*` (Tailwind's
+   built-in not-data variant). They give the fill's end state instantly for reduced motion and before
+   JavaScript runs, and stand down while the dot animates so an instant swap never hides it. */
+
+@layer components {
+  /* Zero specificity: any utility (absolute, fixed, sticky, z-*) on a host still wins. */
+  :where([data-circle-fill]) {
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* Fill and label per variant. Override per element with [--cf-fill:…] / [--cf-label:…] utilities. */
+  :where([data-circle-fill="primary"]) {
+    --cf-fill: var(--color-pink-deep);
+    --cf-label: var(--color-fg);
+  }
+  :where([data-circle-fill="secondary"]) {
+    --cf-fill: var(--color-pink-strong);
+    --cf-label: var(--color-fg);
+    --cf-inset: -1px; /* cover the 1px border too, so the settled state is one clean pink shape */
+  }
+  :where([data-circle-fill="ghost"], [data-circle-fill="icon"]) {
+    --cf-fill: color-mix(in srgb, var(--color-fg) 10%, transparent);
+    --cf-label: var(--color-fg);
+  }
+
+  [data-cf-clip] {
+    position: absolute;
+    inset: var(--cf-inset, 0);
+    z-index: -1;
+    border-radius: inherit;
+    overflow: hidden;
+    overflow: clip;
+    pointer-events: none;
+  }
+  /* Settled: the clip itself carries the fill, so a host that resizes while hovered stays covered. */
+  [data-cf-clip][data-cf-full] {
+    background-color: var(--cf-fill, color-mix(in srgb, var(--color-fg) 10%, transparent));
+  }
+
+  [data-cf-dot] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-radius: 9999px;
+    background-color: var(--cf-fill, color-mix(in srgb, var(--color-fg) 10%, transparent));
+    transform: scale(0);
+    transform-origin: 50% 50%;
+    pointer-events: none;
+    will-change: transform;
+  }
+  /* The clip has taken over the fill: hide the dot, or translucent fills (ghost, icon) would stack to
+     twice their alpha and pop brighter the moment the sweep completes. */
+  [data-cf-clip][data-cf-full] > [data-cf-dot] {
+    visibility: hidden;
+  }
+}
+
+/* Label colour while the fill is up, unlayered on purpose so it outranks the host's own text-* utilities
+   (a text-blush secondary turns white over pink). `color` leaves the transition list for that time, so the
+   switch lands in the same frame as the fill instead of fading through low-contrast mixes; leaving the
+   state fades it back over the resting background, where both colours read. The :hover form is the
+   no-JavaScript and reduced-motion path, where the host's hover classes swap the background instantly. */
+[data-circle-fill][data-cf-live] {
+  color: var(--cf-label, var(--color-fg));
+  transition-property: background-color, border-color, box-shadow, transform, opacity;
+}
+@media (hover: hover) {
+  [data-circle-fill]:hover:not(:disabled, [aria-disabled="true"]) {
+    color: var(--cf-label, var(--color-fg));
+    transition-property: background-color, border-color, box-shadow, transform, opacity;
+  }
+}
+/* Icons with their own colour (text-silver on a pink fill) follow the label on the pink variants. */
+[data-circle-fill="primary"][data-cf-live] svg,
+[data-circle-fill="secondary"][data-cf-live] svg {
+  color: inherit;
+}
+@media (hover: hover) {
+  [data-circle-fill="primary"]:hover svg,
+  [data-circle-fill="secondary"]:hover svg {
+    color: inherit;
+  }
 }

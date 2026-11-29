@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, Info, Mail } from "lucide-react";
 import { LegalText } from "@/components/legal/legal-text";
 import { LegalToc, type TocItem } from "@/components/legal/legal-toc";
-import { buttonClasses } from "@/components/ui/button";
+import { buttonClasses, circleFill } from "@/components/ui/button";
 import { legalDocList, LEGAL_LAST_UPDATED, LEGAL_LAST_UPDATED_ISO, type LegalBlock, type LegalDoc } from "@/lib/content/legal";
 import { legalEmail, legalHref, site, type LegalSlug } from "@/lib/site";
 
@@ -43,7 +43,10 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
         <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_16rem] xl:gap-20">
           {/* Table of contents: first in reading order, right-hand column from lg up. */}
           <div className="lg:col-start-2 lg:row-start-1">
-            <div className="lg:sticky lg:top-24 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto lg:overscroll-contain lg:py-1 lg:pl-1 lg:pr-3">
+            <div
+              data-lenis-prevent-overflow
+              className="lg:sticky lg:top-24 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto lg:overscroll-contain lg:py-1 lg:pl-1 lg:pr-3"
+            >
               <LegalToc items={toc} />
             </div>
           </div>
@@ -63,7 +66,11 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
             <section id={CONTACT_ID} className={sectionClass}>
               <SectionTitle index={toc.length}>Contact</SectionTitle>
               <p className={`mt-4 ${bodyText}`}>Questions about the {doc.title}? Email us and mention this page.</p>
-              <a href={`mailto:${contactEmail}`} className={buttonClasses({ variant: "secondary", className: "mt-6 max-w-full" })}>
+              <a
+                href={`mailto:${contactEmail}`}
+                {...circleFill("secondary")}
+                className={buttonClasses({ variant: "secondary", className: "mt-6 max-w-full" })}
+              >
                 <Mail className="size-5 shrink-0" strokeWidth={1.75} aria-hidden />
                 <span className="truncate">{contactEmail}</span>
               </a>

@@ -277,14 +277,21 @@ export function StoreGrid({ products }: { products: Product[] }) {
             <motion.li
               key={product.id}
               layout={reduce ? false : "position"}
-              initial={reduce ? false : { opacity: 0, y: 16 }}
+              // The same `initial` on the server and the client (the reduced-motion preference is only known
+              // in the browser, so branching on it here mismatched the SSR style); reduced motion gets an
+              // instant transition instead.
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.55,
-                ease: EASE,
-                delay: Math.min(i, 6) * 0.05,
-                layout: { duration: 0.45, ease: EASE, delay: 0 },
-              }}
+              transition={
+                reduce
+                  ? { duration: 0 }
+                  : {
+                      duration: 0.55,
+                      ease: EASE,
+                      delay: Math.min(i, 6) * 0.05,
+                      layout: { duration: 0.45, ease: EASE, delay: 0 },
+                    }
+              }
               className="min-w-0"
             >
               <ProductCard product={product} />

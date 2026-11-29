@@ -24,7 +24,6 @@ const program: NavLink[] = [
   { label: "Become an Affiliate", href: "/affiliates" },
   { label: "Hoboken Shelter drive", href: "/#community" },
   { label: "Mobile app", href: "/#app" },
-  { label: "Rad Tech Week", href: "/#rad-tech-week" },
 ];
 
 /** The three contractual legal links first, then every other legal page not already listed (refunds, disclaimer, trademarks, DMCA). */

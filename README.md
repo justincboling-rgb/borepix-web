@@ -2,7 +2,7 @@
 
 Landing page, store and web app for **Borepix**, the advanced modalities training and education ecosystem for Radiologic Technologists mastering MRI, Interventional Radiology and CT.
 
-- **Stack:** Next.js 16 (App Router, Turbopack, Cache Components), React 19, TypeScript, Tailwind CSS v4, Framer Motion, Zustand, Three.js, lucide-react.
+- **Stack:** Next.js 16 (App Router, Turbopack, Cache Components), React 19, TypeScript, Tailwind CSS v4, Framer Motion, Zustand, Three.js, Lenis (smooth scrolling on the marketing pages), lucide-react. Type is Geist, with JetBrains Mono for readouts.
 - **Design system:** [`design-system/MASTER.md`](design-system/MASTER.md) (tokens, typography, motion, a11y) and [`design-system/ECOSYSTEM.md`](design-system/ECOSYSTEM.md) (the landing-page and store build contract: copy, routes, stores, file ownership). Tokens live in [`src/app/globals.css`](src/app/globals.css).
 
 ## Run it
@@ -13,6 +13,8 @@ npm run dev        # http://localhost:3000
 npm run build      # production build
 npm run start      # serve the production build
 npm run lint
+npm run answer-key # writes the founder answer key to QUIZ_ANSWER_KEY.md (git-ignored)
+npm run check-env  # the secret check that runs before every build
 ```
 
 Set `NEXT_PUBLIC_SITE_URL` (for example `https://www.borepix.com`) in production so canonical URLs, the sitemap and social cards point at the real domain.
@@ -21,18 +23,22 @@ Set `NEXT_PUBLIC_SITE_URL` (for example `https://www.borepix.com`) in production
 
 | Route | What it is |
 |---|---|
-| `/` | Landing page: NRTW banner, hero with the interactive Three.js MRI bore (exploded view + patient scan simulation), modality strip, anatomy workbooks, self-quiz preview, test-key marketplace, National Radiologic Technology Week section, Kearny community drive with pledge widget, mobile app, FAQ, final CTA |
+| `/` | Landing page: release banner, scroll-driven 3D modality hero (closed-bore MRI scanner, then CT scanner, then mobile X-ray C-arm, modelled procedurally in Three.js), modality strip, hardware blueprint with the interactive MRI dome (the hero's MRI split into five layers: exploded view, layer pins, patient scan simulation), anatomy workbooks, self-quiz preview, test-key marketplace, Kearny community drive with pledge widget, affiliate call to action, mobile app, FAQ, final CTA |
 | `/anatomy`, `/anatomy/[slug]` | Free clinical workbooks with interactive SVG diagrams: MRI Cross-Sectional Anatomy, Vascular IR Pathways, Advanced CT Protocols |
 | `/quizzes`, `/quizzes/[slug]` | Free self-quizzes with rationales, scoring and topic breakdown |
 | `/store`, `/store/[slug]` | Amazon-style storefront for CE test keys, suites, library passes and the app license: search, filters, sort, ratings, Add to Cart, Buy Now |
 | `/account` | My Account: profile, orders, license keys, redeem a key, CE summary, community pledges |
-| `/faq`, `/about` | FAQ and About Us |
+| `/faq`, `/about` | FAQ, and About Us (the co-founders Aida and Justin Boling, mission, values) |
+| `/affiliates` | Affiliate program sign-up and partner portal |
+| `/admin` | Founder dashboard (gated by `src/proxy.ts`, `noindex`) |
+| `/admin/answers` | Founder answer key: every self-quiz, registry-prep and flashcard item with its correct answer and rationale, filter and print layout (gated with `/admin`, `noindex`, not in the sitemap) |
 | `/signup`, `/login` | Preview sign-up and sign-in (local only, see below) |
 | `/app/**` | Registry-prep web app: dashboard, practice, mock exams, MRI Mastery lessons and labs, flashcards, settings |
 | `/terms`, `/privacy`, `/disclaimer`, `/dmca` | Terms of Service, Privacy Policy, Educational Disclaimer, DMCA Copyright Notice |
 | `/legal/[slug]` | Refund Policy and Trademark Notice |
+| `/dev/machine-lab` | Development only (404 in production): one hero machine in the hero's studio, `?m=mri\|ct\|xray&view=grid\|hero\|single` |
 
-Store, workbook, quiz, NRTW and community data live in [`src/data`](src/data). The cart and checkout UI state is [`src/lib/store/cart.ts`](src/lib/store/cart.ts); orders, license keys and pledges are [`src/lib/store/orders.ts`](src/lib/store/orders.ts); both persist to `localStorage` and hydrate after mount via `StoreHydrator`. Learner progress for the web app is [`src/lib/store/progress.ts`](src/lib/store/progress.ts).
+Store, workbook, quiz, FAQ, About and community data live in [`src/data`](src/data). The cart and checkout UI state is [`src/lib/store/cart.ts`](src/lib/store/cart.ts); orders, license keys and pledges are [`src/lib/store/orders.ts`](src/lib/store/orders.ts); both persist to `localStorage` and hydrate after mount via `StoreHydrator`. Learner progress for the web app is [`src/lib/store/progress.ts`](src/lib/store/progress.ts).
 
 ## Security and legal
 
@@ -45,17 +51,21 @@ Store, workbook, quiz, NRTW and community data live in [`src/data`](src/data). T
 
 ## Release mode
 
-`release` in [`src/lib/site.ts`](src/lib/site.ts) puts the platform in its Alpha/Beta preview: `commerceEnabled: false` hides every price and purchase control, turns the cart store's add/buy/checkout actions into no-ops, swaps the Rad Tech Week banner for the Beta notice, and switches the community widget to in-kind item pledges. The workbooks, quizzes, diagrams and accounts stay fully open. Set `commerceEnabled: true` (and update `launch`) for the public launch in March 2027.
+`release` in [`src/lib/site.ts`](src/lib/site.ts) puts the platform in its Alpha/Beta preview: `commerceEnabled: false` hides every price and purchase control, turns the cart store's add/buy/checkout actions into no-ops, shows the Beta notice banner, and switches the community widget to in-kind item pledges. The workbooks, quizzes, diagrams and accounts stay fully open. Set `commerceEnabled: true` (and update `launch`) for the public launch in March 2027.
 
-The founder dashboard at `/admin` is not linked from the site and is `noindex`; it must sit behind real authentication before launch.
+The founder dashboard at `/admin` and its answer key at `/admin/answers` are not linked from the public site and are `noindex`; they must sit behind real authentication before launch.
 
 ## Promotions
 
-National Radiologic Technology Week (November 8–14, 2026) is configured in [`src/data/nrtw.ts`](src/data/nrtw.ts): code `NRTW2026`, 30% off promo-eligible products (test keys and suites), valid from November 1 through November 14, 2026 (America/New_York). The banner, section, cart and checkout all read this one file.
+Promo codes are listed in `promoCodes` in [`src/lib/schemas/commerce.ts`](src/lib/schemas/commerce.ts) (code, percent off promo-eligible products, start and end). The list is empty, so the cart answers every code with "That code is not recognised." The cart, checkout and future server actions all read this one list; a code saved in a visitor's cart that is no longer listed is dropped when the cart loads.
+
+## The modality hero
+
+[`src/components/landing/modality-hero`](src/components/landing/modality-hero) is the landing hero: a pinned stage that hands over from a closed-bore MRI scanner to a CT scanner to a mobile X-ray C-arm as the page scrolls, with a giant watermark word behind each machine and a numbered rail that jumps between them. The machines are procedural Three.js (no model files, no brand marks); the headline and copy are server-rendered. Under `prefers-reduced-motion` the hero becomes a single static screen and the rail switches machines instantly. Contract and rules: `design-system/ECOSYSTEM.md` §6d (hero) and §6e (Lenis).
 
 ## The MRI bore
 
-[`src/components/landing/dome`](src/components/landing/dome) renders the hero's MRI scanner in Three.js: five layers (cover, superconducting magnet, gradient coils, RF birdcage, patient table) that explode along the bore axis on hover, toggle or scroll, a layer legend that isolates each part, a table slider, and a scan simulation that advances the patient to isocenter while the RF coil pulses. It loads on the client only and falls back to a static diagram without WebGL.
+[`src/components/landing/dome`](src/components/landing/dome) renders the interactive MRI scanner in the hardware blueprint section (`#dome-stage`) in Three.js. It is the hero's MRI (the same builder, `modality-hero/scene/machines/mri.ts`) split into five layers (cover, superconducting magnet, gradient coils, RF birdcage, patient table) that explode along the bore axis on hover, toggle or scroll, a layer legend that isolates each part, a table slider, and a scan simulation that advances the patient to isocenter while the RF coil pulses. It builds on the client only, once the stage nears the viewport, on its own canvas whose WebGL context it releases on unmount, and falls back to a static diagram without WebGL.
 
 ## Legacy hero media pipeline
 

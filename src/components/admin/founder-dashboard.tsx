@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Download, HeartHandshake, KeyRound, Receipt, Users, Wallet, type LucideIcon } from "lucide-react";
+import { ArrowRight, Download, HeartHandshake, KeyRound, ListChecks, Receipt, Users, Wallet, type LucideIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { PAYOUT_METHOD_LABEL } from "@/data/types";
 import { cents, formatPrice } from "@/lib/pricing";
 import { affiliateProgram, site } from "@/lib/site";
@@ -86,6 +86,23 @@ export function FounderDashboard() {
         this page behind founder sign-in before launch.
       </p>
 
+      <section aria-labelledby="answer-key-heading" className="panel flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6 sm:p-8">
+        <div className="min-w-0 max-w-2xl">
+          <h2 id="answer-key-heading" className="flex items-center gap-2 text-lg font-semibold text-fg">
+            <ListChecks className="size-5 text-silver" strokeWidth={1.75} aria-hidden />
+            Answer key
+          </h2>
+          <p className="mt-1 text-sm text-muted">
+            Every self-quiz, practice-bank and flashcard item with its correct answer and rationale, integrity checks
+            and a print layout.
+          </p>
+        </div>
+        <ButtonLink href="/admin/answers" variant="secondary" size="sm">
+          Open the answer key
+          <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden />
+        </ButtonLink>
+      </section>
+
       <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {kpis.map((k) => (
           <div key={k.label} className="panel rounded-2xl p-5">
@@ -125,7 +142,7 @@ export function FounderDashboard() {
             No partners have joined on this device. The program sign-up is at {site.url.replace(/^https?:\/\//, "")}/affiliates.
           </p>
         ) : (
-          <div className="mt-6 overflow-x-auto scrollbar-thin">
+          <div data-lenis-prevent-horizontal className="mt-6 overflow-x-auto scrollbar-thin">
             <table className="w-full min-w-[48rem] text-left text-sm">
               <thead className="font-mono text-[0.6875rem] tracking-[0.14em] text-muted uppercase">
                 <tr className="border-b border-white/8">
@@ -209,7 +226,7 @@ export function FounderDashboard() {
             No orders on this device yet.
           </p>
         ) : (
-          <div className="mt-6 overflow-x-auto scrollbar-thin">
+          <div data-lenis-prevent-horizontal className="mt-6 overflow-x-auto scrollbar-thin">
             <table className="w-full min-w-[40rem] text-left text-sm">
               <thead className="font-mono text-[0.6875rem] tracking-[0.14em] text-muted uppercase">
                 <tr className="border-b border-white/8">

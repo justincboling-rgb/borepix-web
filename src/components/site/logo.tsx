@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { MouseEvent } from "react";
 import { cn } from "@/lib/cn";
+import { scrollToTarget } from "@/lib/scroll/lenis";
 
 type Props = {
   className?: string;
@@ -23,8 +24,9 @@ export function Logo({ className, eager = false, tagline }: Props) {
   function onClick(e: MouseEvent<HTMLAnchorElement>) {
     if (pathname !== "/") return;
     e.preventDefault();
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    // A Lenis glide when Lenis runs (a native scrollTo would be overwritten mid-glide), otherwise native
+    // smooth scrolling, instant under prefers-reduced-motion.
+    scrollToTarget(0);
     if (window.location.hash) history.replaceState(null, "", "/");
   }
 
@@ -47,7 +49,7 @@ export function Logo({ className, eager = false, tagline }: Props) {
       <span className="flex flex-col leading-none">
         <span className="font-display text-lg font-semibold tracking-tight text-fg lowercase">borepix</span>
         {tagline ? (
-          <span aria-hidden className="mt-1 text-[0.6875rem] leading-none font-bold tracking-[0.04em] text-zinc-300">
+          <span aria-hidden className="mt-1 text-[0.6875rem] leading-none font-bold tracking-[0.04em] text-silver">
             {tagline}
           </span>
         ) : null}

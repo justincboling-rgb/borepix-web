@@ -369,7 +369,7 @@ function Portal() {
                 is credited to you.
               </p>
             ) : (
-              <div className="mt-6 overflow-x-auto scrollbar-thin">
+              <div data-lenis-prevent-horizontal className="mt-6 overflow-x-auto scrollbar-thin">
                 <table className="w-full min-w-[32rem] text-left text-sm">
                   <thead className="font-mono text-[0.6875rem] tracking-[0.14em] text-muted uppercase">
                     <tr className="border-b border-white/8">

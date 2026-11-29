@@ -377,7 +377,7 @@ const privacy: LegalDoc = {
         p("The only browser storage and cookies the site sets are strictly necessary ones:"),
         list(
           "Local storage entries (listed above) that hold your study progress, cart, orders, pledges and affiliate details on your own device.",
-          "Session storage flags that remember you dismissed the release or Rad Tech Week banner for the current browsing session.",
+          "A session storage flag that remembers you dismissed the release banner for the current browsing session.",
           "One HTTP-only, secure cookie named `borepix_admin`, set only on the founder dashboard for the Borepix team and never for visitors. It carries no personal data and cannot be read by scripts.",
         ),
         p(

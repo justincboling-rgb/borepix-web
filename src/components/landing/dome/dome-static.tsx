@@ -10,12 +10,12 @@ function Rings({ animated }: { animated: boolean }) {
     { r: 80, stroke: "text-pink", width: 2 },
   ];
   return (
-    <svg viewBox="0 0 400 400" className="h-full w-full" aria-hidden="true">
+    <svg viewBox="0 0 400 400" className="h-full w-full text-pink" aria-hidden="true">
       <defs>
         <radialGradient id="dome-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#ff007f" stopOpacity="0.55" />
-          <stop offset="55%" stopColor="#ff007f" stopOpacity="0.12" />
-          <stop offset="100%" stopColor="#ff007f" stopOpacity="0" />
+          <stop offset="0%" stopColor="currentColor" stopOpacity="0.55" />
+          <stop offset="55%" stopColor="currentColor" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
         </radialGradient>
       </defs>
       <circle cx="200" cy="200" r="150" fill="url(#dome-glow)" />
@@ -28,7 +28,7 @@ function Rings({ animated }: { animated: boolean }) {
           fill="none"
           stroke="currentColor"
           strokeWidth={ring.width}
-          className={cn(ring.stroke, animated && "origin-center animate-[bp-float_6s_ease-in-out_infinite]")}
+          className={cn(ring.stroke, animated && "origin-center animate-[bp-float_6s_ease-in-out_infinite] motion-reduce:animate-none")}
           style={animated ? { animationDelay: `${i * 0.35}s` } : undefined}
         />
       ))}
@@ -38,22 +38,21 @@ function Rings({ animated }: { animated: boolean }) {
   );
 }
 
-/** Shown while the WebGL bundle loads. */
+/** Shown while the WebGL bundle loads, and until the stage nears the viewport. */
 export function DomeSkeleton({ className }: { className?: string }) {
   return (
     <div className={cn("absolute inset-0", className)} aria-hidden="true">
-      <div className="bg-grid absolute inset-0 opacity-60" />
-      <div className="absolute inset-0 flex items-center justify-center p-10">
-        <div className="aspect-square h-full max-h-[22rem] opacity-70">
+      <div className="absolute inset-0 flex items-center justify-center p-10 lg:pr-[19rem]">
+        <div className="aspect-square h-full max-h-[22rem] opacity-60">
           <Rings animated />
         </div>
       </div>
-      <p className="absolute left-4 top-4 flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-fg/70 sm:left-5 sm:top-5">
+      <p className="absolute top-4 left-4 flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.16em] text-fg/70 uppercase sm:left-5">
         <span className="relative inline-flex size-2">
-          <span className="absolute inset-0 animate-ping rounded-full bg-pink/60" />
+          <span className="absolute inset-0 animate-ping rounded-full bg-pink/60 motion-reduce:animate-none" />
           <span className="relative inline-block size-2 rounded-full bg-pink" />
         </span>
-        Loading bore
+        Loading scanner
       </p>
     </div>
   );
@@ -63,7 +62,6 @@ export function DomeSkeleton({ className }: { className?: string }) {
 export function DomeFallback({ className }: { className?: string }) {
   return (
     <figure className={cn("absolute inset-0 flex flex-col", className)}>
-      <div className="bg-grid absolute inset-0 opacity-60" aria-hidden />
       <div className="relative flex flex-1 items-center justify-center p-8">
         <div className="aspect-square h-full max-h-[20rem]">
           <Rings animated={false} />

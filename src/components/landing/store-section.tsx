@@ -1,9 +1,8 @@
-import { ArrowRight, CalendarClock, Tag } from "lucide-react";
+import { ArrowRight, CalendarClock, KeyRound } from "lucide-react";
 import { ProductCard } from "@/components/store/product-card";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { nrtw } from "@/data/nrtw";
 import { featuredProducts } from "@/data/products";
 import { commerceEnabled, release } from "@/lib/site";
 
@@ -14,7 +13,7 @@ const LEDE_PREVIEW = `Workbooks and self-quizzes are free. The official test key
 
 /**
  * Landing storefront: the three featured keys as full product cards, a one-line strip and the link to the
- * whole catalogue. While commerce is live the strip carries the NRTW promo; during the Alpha/Beta preview
+ * whole catalogue. While commerce is live the strip states the attempt and refund terms; during the Alpha/Beta preview
  * it states that the catalogue is open and keys issue at launch. Server component; the cards' controls are
  * the only client leaves.
  */
@@ -43,15 +42,15 @@ export function StoreSection() {
           <p className="flex items-start gap-3 text-sm leading-relaxed text-muted sm:items-center">
             <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-pink/30 bg-pink/10 text-blush">
               {commerceEnabled ? (
-                <Tag className="size-4" strokeWidth={1.75} aria-hidden />
+                <KeyRound className="size-4" strokeWidth={1.75} aria-hidden />
               ) : (
                 <CalendarClock className="size-4" strokeWidth={1.75} aria-hidden />
               )}
             </span>
             {commerceEnabled ? (
               <span>
-                <span className="font-mono font-semibold tracking-[0.08em] text-fg">{nrtw.code}</span> takes {nrtw.percent}% off
-                every test key and suite for {nrtw.name}, {nrtw.dates}. Apply it in the cart.
+                <span className="font-medium text-fg">Three attempts and 180 days to pass.</span> Every key is refundable in
+                full until its first submission.
               </span>
             ) : (
               <span>

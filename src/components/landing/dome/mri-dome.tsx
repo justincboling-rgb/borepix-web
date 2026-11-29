@@ -10,8 +10,8 @@ const DomeScene = dynamic(() => import("./dome-scene").then((m) => m.DomeScene),
 });
 
 /**
- * The hero's interactive MRI bore. Fills its positioned parent (give it a height). Three.js loads on
- * the client only; browsers without WebGL get the static diagram.
+ * The interactive MRI dome (the landing hero's scanner, split into its five layers). Fills its positioned
+ * parent (give it a height). Three.js loads on the client only; browsers without WebGL get the static diagram.
  */
 export function MriDome({ className }: { className?: string }) {
   const [unsupported, setUnsupported] = useState(false);

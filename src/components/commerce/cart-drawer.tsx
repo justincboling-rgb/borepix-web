@@ -2,14 +2,13 @@
 
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, CircleAlert, Minus, Plus, ShoppingBag, Sparkles, Tag, Trash2, X } from "lucide-react";
+import { ArrowRight, CircleAlert, Minus, Plus, ShoppingBag, Tag, Trash2, X } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
 import { FieldError, inputClasses } from "@/components/account/field";
 import { LaunchBadge, LaunchNotify } from "@/components/commerce/launch-notice";
 import { ProductArt } from "@/components/store/product-art";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { ARRIVAL_EASE, Sheet } from "@/components/ui/sheet";
-import { nrtw } from "@/data/nrtw";
 import { cn } from "@/lib/cn";
 import { formatPrice, type Totals } from "@/lib/pricing";
 import { commerceEnabled, release } from "@/lib/site";
@@ -60,7 +59,10 @@ export function CartDrawer() {
 /** The drawer during the Alpha/Beta preview: the release notice, launch notification and the free routes. */
 function PreviewCart({ onClose }: { onClose: () => void }) {
   return (
-    <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-5 py-8 scrollbar-thin sm:px-6">
+    <div
+      data-lenis-prevent
+      className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-5 py-8 scrollbar-thin sm:px-6"
+    >
       <div className="flex flex-col items-center text-center">
         <span className="inline-flex size-16 items-center justify-center rounded-full border border-line bg-white/[0.03] text-silver">
           <ShoppingBag className="size-7" strokeWidth={1.5} aria-hidden />
@@ -110,7 +112,7 @@ function CartBody({ lines, onClose }: { lines: ResolvedLine[]; onClose: () => vo
 
   return (
     <>
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-thin">
+      <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-thin">
         <ul className="divide-y divide-white/8 px-5 sm:px-6">
           <AnimatePresence initial={false}>
             {lines.map((line) => (
@@ -345,11 +347,8 @@ export function PromoControl({ totals, className }: { totals: Totals; className?
           </Button>
         </div>
         <FieldError id={errorId} message={error ?? undefined} />
-        <p id={hintId} className="mt-2.5 flex items-start gap-1.5 text-xs leading-relaxed text-muted">
-          <Sparkles className="mt-0.5 size-3.5 shrink-0 text-blush" strokeWidth={1.75} aria-hidden />
-          <span>
-            Rad Tech Week: <span className="num font-medium text-blush">{nrtw.code}</span> takes {nrtw.percent}% off test keys
-          </span>
+        <p id={hintId} className="mt-2.5 text-xs leading-relaxed text-muted">
+          Codes apply to test keys and suites. One code per order.
         </p>
       </form>
     </div>

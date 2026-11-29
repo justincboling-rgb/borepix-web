@@ -1,12 +1,11 @@
 import { community } from "@/data/community";
-import { nrtw } from "@/data/nrtw";
 import { getProduct } from "@/data/products";
 import type { Product } from "@/data/types";
 import { formatPrice } from "@/lib/pricing";
 import { commerceEnabled, release, site, trademarkNotice } from "@/lib/site";
 
 export type FaqItem = {
-  /** Stable slug, used for element ids (`faq-{id}`) and in-page links such as /faq#faq-nrtw. */
+  /** Stable slug, used for element ids (`faq-{id}`) and in-page links such as /faq#faq-beta. */
   id: string;
   question: string;
   /** Plain-text paragraphs. Rendered on the page and reused verbatim for the FAQPage JSON-LD. */
@@ -45,7 +44,7 @@ const launchItem: FaqItem = {
 
 /**
  * Site FAQ. Every answer must stay true of the product as built: credits and attempt rules are read
- * from the catalogue, promo dates from the NRTW file, and nothing here promises a feature that is not live.
+ * from the catalogue, and nothing here promises a feature that is not live.
  */
 export const faqs: FaqItem[] = [
   ...(commerceEnabled ? [] : [launchItem]),
@@ -53,8 +52,8 @@ export const faqs: FaqItem[] = [
     id: "what-is-borepix",
     question: "What is Borepix?",
     answer: [
-      "Borepix is the advanced modality training and education ecosystem for Radiologic Technologists mastering MRI, Interventional Radiology and CT. It is built in Kearny, New Jersey by technologists who work in those suites.",
-      "The ecosystem has five parts: free clinical workbooks, free self-quizzes, official CE test keys, the CE Library and a mobile app. You can read and practise without an account. You pay only when you want credit.",
+      "Borepix is the advanced modality training and education ecosystem for Radiologic Technologists mastering MRI, Interventional Radiology and CT. It is built in Kearny, New Jersey by a mother-and-son team, with clinical direction from an experienced Radiologic Technologist and MRI Technologist.",
+      "The ecosystem has six parts: free clinical workbooks, free self-quizzes, interactive 3D models of the hardware, official CE test keys, the CE Library and a mobile app. You can read and practise without an account. You pay only when you want credit.",
     ],
     link: { href: "/about", label: "Read about Borepix" },
   },
@@ -94,19 +93,6 @@ export const faqs: FaqItem[] = [
       "Workbooks, quizzes and test keys are written by Borepix to reflect current clinical practice. They are not registry exam items, and nothing on the site predicts a registry result.",
     ],
     link: { href: "/legal/trademarks", label: "Read the trademark notice" },
-  },
-  {
-    id: "nrtw",
-    question: `How does the ${nrtw.code} promo work?`,
-    answer: [
-      commerceEnabled
-        ? `${nrtw.name} runs ${nrtw.dates}. To mark it, the code ${nrtw.code} takes ${nrtw.percent}% off ${nrtw.eligibility}. The code opens early, on November 1, 2026, and stays valid through the last day of the week.`
-        : `${nrtw.name} runs ${nrtw.dates}, the anniversary of Röntgen's discovery of the x-ray. Borepix marks the week with an offer on test keys for technologists who celebrate it with us.`,
-      commerceEnabled
-        ? "Enter the code in the cart or at checkout. The discount applies to the test keys and suites in your order. CE Library passes and the app license are not discounted. One code per order."
-        : `While Borepix is in its ${release.label} the store is closed, so no offer can be redeemed yet. Rad Tech Week offers return when the store opens at launch.`,
-    ],
-    link: { href: "/#rad-tech-week", label: "See the countdown" },
   },
   {
     id: "complete-suite",

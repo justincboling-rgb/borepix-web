@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { LayoutDashboard, LogIn, LogOut, Settings, UserRound, UserRoundPlus, KeyRound, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -48,6 +48,9 @@ export function AuthMenu({ className }: { className?: string }) {
     setOpen(false);
   }
 
+  // Close as React Activity hides the layout (navigating to /app keeps this state alive otherwise).
+  useLayoutEffect(() => () => setOpen(false), []);
+
   useEffect(() => {
     if (!open) return;
     const onPointer = (e: PointerEvent) => {
@@ -56,12 +59,12 @@ export function AuthMenu({ className }: { className?: string }) {
     const onKey = (e: globalThis.KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
-        trigger.current?.focus();
+        trigger.current?.focus({ preventScroll: true });
       }
     };
     document.addEventListener("pointerdown", onPointer);
     document.addEventListener("keydown", onKey);
-    panel.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
+    panel.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus({ preventScroll: true });
     return () => {
       document.removeEventListener("pointerdown", onPointer);
       document.removeEventListener("keydown", onKey);
@@ -102,9 +105,10 @@ export function AuthMenu({ className }: { className?: string }) {
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
         onClick={() => setOpen((v) => !v)}
+        data-circle-fill="icon"
         className={cn(
-          "relative inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-fg transition-colors duration-150 hover:bg-white/8",
-          open && "bg-white/8",
+          "relative inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-fg transition-colors duration-150 not-data-cf-active:hover:bg-white/10",
+          open && "bg-white/10",
         )}
       >
         <UserRound className="size-[1.375rem]" strokeWidth={1.5} aria-hidden />
@@ -160,7 +164,7 @@ export function AuthMenu({ className }: { className?: string }) {
                   onClick={() => {
                     signOut();
                     setOpen(false);
-                    trigger.current?.focus();
+                    trigger.current?.focus({ preventScroll: true });
                   }}
                   className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-medium text-muted transition-colors duration-150 hover:bg-white/[0.06] hover:text-fg focus-visible:bg-white/[0.06]"
                 >

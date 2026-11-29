@@ -5,6 +5,7 @@ import { Footer } from "@/components/site/footer";
 import { SiteJsonLd } from "@/components/site/json-ld";
 import { Nav } from "@/components/site/nav";
 import { ReleaseBanner } from "@/components/site/release-banner";
+import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { StoreHydrator } from "@/lib/store/store-hydrator";
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
@@ -12,6 +13,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
     <>
       <SiteJsonLd />
       <StoreHydrator />
+      <SmoothScroll />
       <ReleaseBanner />
       <Nav />
       {children}

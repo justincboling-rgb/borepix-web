@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Check, ChevronRight, Tag } from "lucide-react";
+import { ArrowRight, BookOpen, Check, ChevronRight } from "lucide-react";
 import { LaunchBadge, LaunchNotify } from "@/components/commerce/launch-notice";
 import { AddToCartButton } from "@/components/store/add-to-cart-button";
 import { Price } from "@/components/store/price";
@@ -8,7 +8,6 @@ import { MODALITY_CHIP, ProductCard } from "@/components/store/product-card";
 import { StockBadge } from "@/components/store/stock-badge";
 import { Badge } from "@/components/ui/badge";
 import { RatingStars } from "@/components/ui/rating-stars";
-import { nrtw } from "@/data/nrtw";
 import { products } from "@/data/products";
 import { PRODUCT_BADGE_LABEL, PRODUCT_CATEGORY_LABEL, type Product, type ProductCategory } from "@/data/types";
 import { commerceEnabled, release } from "@/lib/site";
@@ -83,13 +82,12 @@ export function pairsWith(product: Product, catalogue: Product[] = products): Pr
  * moves to a sticky right column that spans the art and the copy, so the purchase actions stay in view
  * while the description scrolls. The h1 lives in the buy box and precedes every h2 in DOM order.
  * During the Alpha/Beta preview the buy box carries the release notice, the facts and the launch
- * notification instead of the price, availability, purchase buttons and promo note.
+ * notification instead of the price, availability and purchase buttons.
  */
 export function ProductDetail({ product }: Props) {
   const category = PRODUCT_CATEGORY_LABEL[product.category];
   const specs = specsFor(product);
   const related = pairsWith(product);
-  const promoNoun = product.category === "suite" ? "suite" : "key";
 
   return (
     <div className="container-x pb-24 pt-24 sm:pt-28 lg:pb-32">
@@ -161,16 +159,6 @@ export function ProductDetail({ product }: Props) {
             ) : (
               <LaunchNotify productSlug={product.slug} className="mt-6" />
             )}
-
-            {commerceEnabled && product.promoEligible ? (
-              <p className="mt-4 flex items-start gap-2.5 rounded-xl border border-pink/30 bg-pink/[0.06] px-3.5 py-3 text-sm leading-relaxed text-fg">
-                <Tag className="mt-0.5 size-4 shrink-0 text-blush" strokeWidth={1.75} aria-hidden />
-                <span>
-                  Code <span className="font-mono font-semibold tracking-[0.08em]">{nrtw.code}</span> takes {nrtw.percent}%
-                  off this {promoNoun} in the cart or at checkout for {nrtw.name}, {nrtw.dates}.
-                </span>
-              </p>
-            ) : null}
 
             <p className="mt-5 flex items-center justify-between gap-4 font-mono text-xs text-muted">
               <span className="uppercase tracking-[0.14em]">SKU</span>

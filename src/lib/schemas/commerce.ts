@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { nrtw } from "@/data/nrtw";
 import {
   cvcValid,
   detectCardBrand,
@@ -151,15 +150,38 @@ export type LicenseKey = z.output<typeof licenseKeySchema>;
 
 /* ───────────────────────── Promo codes ───────────────────────── */
 
-/** Trimmed, uppercased, inner whitespace removed: " nrtw 2026 " → "NRTW2026". */
+/** Trimmed, uppercased, inner whitespace removed: " save 10 " → "SAVE10". */
 export function normalizePromo(code: string): string {
   return code.trim().toUpperCase().replace(/\s+/g, "");
 }
 
+/** A code the store accepts. The discount comes off promo-eligible lines (test keys and suites) only. */
+export type PromoDefinition = {
+  /** Normalised form, as `normalizePromo` returns it. */
+  code: string;
+  /** Whole percent off the promo-eligible subtotal. */
+  percent: number;
+  /** First instant the code applies, ISO 8601 with offset. */
+  startsAt: string;
+  /** Exclusive end, ISO 8601 with offset. */
+  endsAt: string;
+};
+
 /**
- * A promo code: normalised, then matched against the codes that exist. Only NRTW2026 exists today; add
- * codes here, not in components. Whether the code applies right now (dates, eligible lines) is decided
- * by `validatePromo` in `@/lib/pricing`, which has the clock and the cart.
+ * Every code that exists. None is running today, so every entry is answered "not recognised". Add codes
+ * here, not in components; server actions must check the same list.
+ */
+export const promoCodes: readonly PromoDefinition[] = [];
+
+/** The definition behind a code, matched after normalising, or undefined when no such code exists. */
+export function findPromo(code: string): PromoDefinition | undefined {
+  const normalised = normalizePromo(code);
+  return promoCodes.find((promo) => promo.code === normalised);
+}
+
+/**
+ * A promo code: normalised, then matched against `promoCodes`. Whether the code applies right now (dates,
+ * eligible lines) is decided by `validatePromo` in `@/lib/pricing`, which has the clock and the cart.
  */
 export const promoCodeSchema = z
   .string()
@@ -167,7 +189,7 @@ export const promoCodeSchema = z
   .superRefine(
     firstFailing([
       [(code) => code.length > 0, "Enter a promo code."],
-      [(code) => code === nrtw.code, "That code is not recognised."],
+      [(code) => findPromo(code) !== undefined, "That code is not recognised."],
     ]),
   );
 

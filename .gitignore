@@ -42,3 +42,7 @@ next-env.d.ts
 
 # keep the documented example alongside the ignored real env files
 !.env.example
+
+# founder answer key: every quiz answer and rationale, so it stays out of the public repository.
+# Regenerate it locally with `npm run answer-key` (scripts/export-answer-key.mjs).
+/QUIZ_ANSWER_KEY.md

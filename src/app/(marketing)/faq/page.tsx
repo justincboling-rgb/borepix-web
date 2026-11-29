@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 const title = "FAQ";
 const description =
-  "Answers about Borepix: what is free, how CE test keys and submissions work, how credit is recorded, the NRTW2026 promo, refunds, where keys live, the mobile app and the Kearny supply drive.";
+  "Answers about Borepix: what is free, how CE test keys and submissions work, how credit is recorded, refunds, where keys live, the mobile app and the Kearny supply drive.";
 
 export const metadata: Metadata = {
   title,
@@ -20,7 +20,7 @@ const related = [
   { href: "/legal/refunds", title: "Refund Policy", description: "Keys are refundable until their first submission." },
   { href: "/terms", title: "Terms of Service", description: "What you agree to when you buy a key or a pass." },
   { href: "/store", title: "Store", description: "Test keys, the Complete Suite, the CE Library pass and the app." },
-  { href: "/about", title: "About Borepix", description: "Built in Kearny by technologists working across MR, IR and CT." },
+  { href: "/about", title: "About Borepix", description: "A mother-and-son team in Kearny, New Jersey." },
 ] as const;
 
 export default function FaqPage() {

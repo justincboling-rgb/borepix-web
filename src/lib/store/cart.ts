@@ -16,7 +16,7 @@ import { getProductById } from "@/data/products";
 import type { Product } from "@/data/types";
 import { useNow } from "@/lib/hooks/use-now";
 import { computeTotals, validatePromo, type PromoResult, type Totals } from "@/lib/pricing";
-import { normalizePromo } from "@/lib/schemas";
+import { findPromo, normalizePromo } from "@/lib/schemas";
 import { commerceEnabled } from "@/lib/site";
 
 /** Stable stand-in for "now" before hydration, when the cart is still empty. Never `new Date()` in render. */
@@ -147,6 +147,13 @@ export const useCart = create<CartState>()(
       name: "borepix:cart:v1",
       storage: createJSONStorage(() => localStorage),
       partialize: (s) => ({ lines: s.lines, promoCode: s.promoCode }),
+      // A stored code that is no longer in `promoCodes` (a retired campaign code) is dropped on load, so the
+      // drawer never shows a stale "not applied" row. The lines are kept.
+      merge: (persisted, current) => {
+        const stored = (persisted ?? {}) as Partial<Pick<CartState, "lines" | "promoCode">>;
+        const promoCode = typeof stored.promoCode === "string" && findPromo(stored.promoCode) ? stored.promoCode : null;
+        return { ...current, ...stored, promoCode };
+      },
       skipHydration: true,
       onRehydrateStorage: () => () => {
         useCart.setState({ hydrated: true });

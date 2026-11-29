@@ -193,6 +193,7 @@ export function InteractiveDiagram({ diagram, hotspots, title, caption, classNam
           role="list"
           aria-label="Landmarks"
           onKeyDown={onChipKeyDown}
+          data-lenis-prevent-horizontal
           className="scrollbar-thin -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:-mx-5 sm:px-5"
         >
           {hotspots.map((spot, i) => {

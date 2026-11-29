@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { useEffect, useEffectEvent, useId, useRef, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
+import { getLenis, pausePageScroll, resumePageScroll, subscribeLenis } from "@/lib/scroll/lenis";
 
 /* ───────────────────────── Shared modal-layer behavior ─────────────────────────
    Used by <Sheet> (right-side slide-over, z-50) and <Dialog> (centered modal, z-60). */
@@ -25,9 +26,38 @@ const layers: object[] = [];
 let lockCount = 0;
 let savedOverflow = "";
 let savedPaddingRight = "";
+let bodyOverflowLocked = false;
+let stopWatchingLenis: (() => void) | null = null;
 
-/** Locks body scroll and pads for the vanished scrollbar so the page does not shift. Reference counted. */
-function lockScroll() {
+/**
+ * Applies the held lock in the form the current scroller needs; re-run whenever Lenis is created or
+ * destroyed while the lock is held (e.g. the smooth-scroll media query flips under an open modal).
+ * - Lenis running: lenis.stop() swallows wheel input outside data-lenis-prevent panels and puts
+ *   `lenis-stopped` on <html>, which lenis.css turns into overflow: clip (no keyboard or scrollbar scroll).
+ *   Body overflow stays untouched: once <html> is not overflow: visible, body overflow: hidden no longer
+ *   propagates to the viewport and turns <body> into the scroll container of the sticky nav, which would
+ *   then scroll out of view (taking the mobile menu panel with it).
+ * - Native scrolling: body overflow: hidden, propagated to the viewport.
+ */
+function applyScrollLock() {
+  const body = document.body;
+  if (getLenis()) {
+    if (bodyOverflowLocked) {
+      body.style.overflow = savedOverflow;
+      bodyOverflowLocked = false;
+    }
+    pausePageScroll();
+  } else if (!bodyOverflowLocked) {
+    body.style.overflow = "hidden";
+    bodyOverflowLocked = true;
+  }
+}
+
+/**
+ * Locks page scroll and pads for the vanished scrollbar so the page does not shift. Reference counted;
+ * shared by every modal layer and the mobile nav menu. Pair every call with unlockScroll().
+ */
+export function lockScroll() {
   lockCount += 1;
   if (lockCount > 1) return;
   const body = document.body;
@@ -35,13 +65,21 @@ function lockScroll() {
   savedPaddingRight = body.style.paddingRight;
   const scrollbar = window.innerWidth - document.documentElement.clientWidth;
   if (scrollbar > 0) body.style.paddingRight = `${scrollbar}px`;
-  body.style.overflow = "hidden";
+  applyScrollLock();
+  stopWatchingLenis = subscribeLenis(applyScrollLock);
 }
 
-function unlockScroll() {
-  lockCount = Math.max(0, lockCount - 1);
+export function unlockScroll() {
+  if (lockCount === 0) return;
+  lockCount -= 1;
   if (lockCount > 0) return;
-  document.body.style.overflow = savedOverflow;
+  stopWatchingLenis?.();
+  stopWatchingLenis = null;
+  resumePageScroll();
+  if (bodyOverflowLocked) {
+    document.body.style.overflow = savedOverflow;
+    bodyOverflowLocked = false;
+  }
   document.body.style.paddingRight = savedPaddingRight;
 }
 

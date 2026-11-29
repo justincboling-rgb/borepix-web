@@ -37,8 +37,11 @@ export function CartTrigger({ className, onOpen }: Props) {
         openDrawer();
       }}
       aria-label={label}
+      // The shared circle fill paints inside its own clip layer, so the badge below may overhang the
+      // button. The flat hover tint is the fallback for when the fill is not running.
+      data-circle-fill="icon"
       className={cn(
-        "relative inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-fg transition-colors duration-150 hover:bg-white/8",
+        "relative inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-fg transition-colors duration-150 not-data-cf-active:hover:bg-white/10",
         className,
       )}
     >

@@ -79,7 +79,7 @@ export type Product = {
   badge?: ProductBadge;
   /** Bullet list of what the purchase includes. */
   includes: string[];
-  /** Eligible for the NRTW2026 promo (test keys only). */
+  /** Promo codes discount this product (test keys and suites only). */
   promoEligible: boolean;
   /** Prefix used when generating license keys for this product, e.g. "MRI" → BPX-MRI-XXXX-XXXX-XXXX. */
   keyPrefix: string;

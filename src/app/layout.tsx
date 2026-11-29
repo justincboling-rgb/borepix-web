@@ -1,11 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Sora } from "next/font/google";
+import { Geist, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { CircleFill } from "@/components/ui/circle-fill";
 import { site } from "@/lib/site";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
+/**
+ * Geist (variable, 100–900) is the single display and text family, after the studio-template
+ * typography: huge tight display type against small tracked uppercase labels. JetBrains Mono stays for
+ * HUD readouts and eyebrows. Both are self-hosted by next/font at build time (CSP font-src 'self').
+ */
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap", preload: false });
 
 export const metadata: Metadata = {
@@ -23,7 +29,6 @@ export const metadata: Metadata = {
     "advanced CT protocols",
     "CE test keys",
     "rad tech continuing education",
-    "National Radiologic Technology Week",
   ],
   openGraph: {
     type: "website",
@@ -48,12 +53,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${sora.variable} ${mono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${geist.variable} ${mono.variable}`}>
       <body className="min-h-dvh bg-ink font-sans text-fg antialiased">
         <a href="#main" className="skip-link">
           Skip to content
         </a>
         {children}
+        {/* One delegated listener for every [data-circle-fill] button (hover effect, mouse only). */}
+        <CircleFill />
         <Analytics />
       </body>
     </html>

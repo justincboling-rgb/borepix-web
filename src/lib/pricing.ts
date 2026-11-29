@@ -1,5 +1,4 @@
-import { getNrtwStatus, nrtw } from "@/data/nrtw";
-import { firstIssueMessage, promoCodeSchema } from "@/lib/schemas";
+import { findPromo, firstIssueMessage, promoCodeSchema } from "@/lib/schemas";
 
 /** "$49.99", "$199.00". Always two decimals so totals line up. */
 export function formatPrice(amount: number): string {
@@ -17,22 +16,25 @@ export type PromoResult =
 
 /**
  * Validate a promo code against the current date and the promo-eligible subtotal. The code itself is
- * normalised and matched by `promoCodeSchema` (`@/lib/schemas`), which is where new codes are added.
+ * normalised and matched by `promoCodeSchema` against `promoCodes` (`@/lib/schemas`), which is where
+ * codes are added. With no codes defined, every entry fails as "not recognised".
  */
 export function validatePromo(code: string, now: Date, eligibleSubtotal: number): PromoResult {
   const parsed = promoCodeSchema.safeParse(code);
   if (!parsed.success) return { ok: false, reason: firstIssueMessage(parsed) };
-  const status = getNrtwStatus(now);
-  if (status.phase === "ended") return { ok: false, reason: `${nrtw.code} ended on November 14, 2026.` };
-  if (!status.promoActive) return { ok: false, reason: `${nrtw.code} activates on November 1, 2026.` };
+  const promo = findPromo(parsed.data);
+  if (!promo) return { ok: false, reason: "That code is not recognised." };
+  const t = now.getTime();
+  if (t < Date.parse(promo.startsAt)) return { ok: false, reason: `${promo.code} is not active yet.` };
+  if (t >= Date.parse(promo.endsAt)) return { ok: false, reason: `${promo.code} has ended.` };
   if (eligibleSubtotal <= 0) {
-    return { ok: false, reason: `${nrtw.code} applies to test keys and suites. Add one to your cart to use it.` };
+    return { ok: false, reason: `${promo.code} applies to test keys and suites. Add one to your cart to use it.` };
   }
   return {
     ok: true,
-    code: nrtw.code,
-    percent: nrtw.percent,
-    description: `${nrtw.percent}% off test keys and suites for ${nrtw.name}`,
+    code: promo.code,
+    percent: promo.percent,
+    description: `${promo.percent}% off test keys and suites`,
   };
 }
 

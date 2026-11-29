@@ -101,7 +101,9 @@ export function Dialog({
                   <X className="size-5" strokeWidth={1.75} aria-hidden />
                 </button>
               </header>
-              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-thin">{children}</div>
+              <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-thin">
+                {children}
+              </div>
             </motion.div>
           </motion.div>
         ) : null}
