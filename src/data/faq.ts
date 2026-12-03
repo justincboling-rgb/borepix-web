@@ -87,7 +87,7 @@ export const faqs: FaqItem[] = [
   },
   {
     id: "affiliation",
-    question: "Is Borepix affiliated with ARRT® or ASRT?",
+    question: "Is Borepix affiliated with the ARRT® or ASRT?",
     answer: [
       `No. ${trademarkNotice}`,
       "Workbooks, quizzes and test keys are written by Borepix to reflect current clinical practice. They are not registry exam items, and nothing on the site predicts a registry result.",

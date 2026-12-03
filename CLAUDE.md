@@ -26,6 +26,12 @@ Non-negotiables:
   `legal@borepix.com` for copyright matters.
 - "Radiologic Technologists" is always capitalized; the company is in Kearny, New Jersey; support is
   info@borepix.com.
+- ARRT trademark rules (ARRT Guidelines for Proper Trademark Use, Nov 2023): write the mark as ARRT®
+  every time it appears in user-facing copy, use it as an adjective before a noun ("ARRT® examinations",
+  "ARRT® content categories") or as "the ARRT®" for the organization, never inside a Borepix product,
+  page, feature or account name (no "Borepix ARRT Prep"), never the ARRT logo, never "approved by the
+  ARRT" for any CE claim, and keep `trademarkNotice` in `src/lib/site.ts` (the required independence
+  disclaimer) on every page that shows the mark: the site footer and the app shell render it.
 
 Verification before finishing: `npx tsc --noEmit`, `npx eslint src`, `npm run build`, and a browser
 check of any route touched (dev server: `.claude/launch.json` → `borepix-web` on port 3100).

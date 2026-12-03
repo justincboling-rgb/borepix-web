@@ -20,16 +20,16 @@ const categoryList = `${categoryLabels.slice(0, -1).join(", ")} and ${categoryLa
 export const faqs: FaqItem[] = [
   {
     id: "affiliation",
-    question: "Is Borepix affiliated with or endorsed by ARRT®?",
+    question: "Is Borepix affiliated with or endorsed by the ARRT®?",
     answer: [
-      "No. Borepix is an independent educational provider. It is not affiliated with, sponsored by, or endorsed by The American Registry of Radiologic Technologists (ARRT). ARRT® is a registered trademark of ARRT.",
+      "No. Borepix is an independent publication and is not authorized by, sponsored by, or affiliated with The American Registry of Radiologic Technologists®, which is the owner of the trademark ARRT®.",
     ],
   },
   {
     id: "real-questions",
-    question: "Are these real ARRT exam questions?",
+    question: "Are these real ARRT® exam questions?",
     answer: [
-      "No. Every Borepix question is original. Questions are written to reflect the content categories ARRT publishes for each exam and the style of registry items, but none of them are actual exam items.",
+      "No. Every Borepix question is original. Questions are written to reflect the content categories the ARRT® publishes for each exam and the style of registry items, but none of them are actual exam items.",
       "Each question includes a rationale that explains why the best answer is correct.",
     ],
   },
@@ -45,7 +45,7 @@ export const faqs: FaqItem[] = [
     question: "How do mock exams work?",
     answer: [
       "Mock exams are timed and run in an exam-style interface where you can flag questions and return to them before you submit. When you finish, you get a breakdown by content category and a full review of every item with its rationale.",
-      "Scores are raw percentages on Borepix practice items. They are not ARRT scaled scores and do not predict your result on exam day.",
+      "Scores are raw percentages on Borepix practice items. They are not ARRT® scaled scores and do not predict your result on exam day.",
     ],
   },
   {

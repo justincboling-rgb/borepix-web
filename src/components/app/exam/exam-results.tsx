@@ -73,7 +73,7 @@ export function ExamResults({ result, autoSubmitted, approximatePace, onNewExam,
           </div>
 
           <p className="mt-6 max-w-2xl text-sm text-muted">
-            Raw percentage on Borepix practice items. ARRT® reports scaled scores; this is not a prediction of your
+            Raw percentage on Borepix practice items. The ARRT® reports scaled scores; this is not a prediction of your
             scaled score.
           </p>
           <ul className="mt-3 grid gap-1.5 text-sm text-muted">

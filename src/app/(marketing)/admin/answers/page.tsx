@@ -1,3 +1,4 @@
+import { trademarkNotice } from "@/lib/site";
 import type { Metadata } from "next";
 import { ArrowLeft, LockKeyhole } from "lucide-react";
 import { AnswerKey } from "@/components/admin/answers/answer-key";
@@ -50,6 +51,8 @@ export default function AnswerKeyPage() {
       </div>
 
       <AnswerKey />
+      {/* Print only: the site footer (which carries this notice on screen) is hidden by the print stylesheet. */}
+      <p className="mt-12 hidden max-w-4xl text-xs leading-relaxed text-muted print:block">{trademarkNotice}</p>
     </main>
   );
 }

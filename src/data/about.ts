@@ -91,7 +91,7 @@ export const about = {
     "Borepix exists to build better educational resources for Radiologic Technologists. The partnership behind it is the method: clinical authority decides what matters, and modern interactive technology decides how it is taught.",
     "That is why the material goes beyond text. The workbooks pair review guides with interactive diagrams, the self-quizzes explain every answer with a full rationale, and the 3D learning tools let you explore modality hardware instead of memorizing a picture of it.",
     "The aim is to modernize how imaging students and technologists prepare for their boards and master modality hardware, while keeping the core study material open. Every workbook and self-quiz is free to read and retake.",
-    "Borepix is an independent educational provider. It is not affiliated with, sponsored by, or endorsed by ARRT®. Everything on the site is written by Borepix to reflect current clinical practice, and none of it is a registry exam item.",
+    "Borepix is an independent publication and is not authorized by, sponsored by, or affiliated with The American Registry of Radiologic Technologists®, which is the owner of the trademark ARRT®. Everything on the site is written by Borepix to reflect current clinical practice, and none of it is a registry exam item.",
   ],
   values: [
     {

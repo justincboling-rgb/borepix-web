@@ -5,7 +5,7 @@ import { SignupForm } from "@/components/auth/signup-form";
 export const metadata: Metadata = {
   title: "Sign up",
   description:
-    "Create your free Borepix account: MRI, IR and CT workbooks and self-quizzes now, official CE test keys and the CE Library at launch.",
+    "Create your free Borepix account: MRI, IR and CT workbooks and self-quizzes now, Borepix CE test keys and the CE Library at launch.",
   alternates: { canonical: "/signup" },
 };
 

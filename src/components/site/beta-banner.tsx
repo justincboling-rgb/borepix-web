@@ -39,7 +39,7 @@ function dismissForSession() {
 }
 
 /**
- * Slim Alpha/Beta notice above the nav: what is open now, and when the store and CE Library launch.
+ * Slim Alpha/Beta notice above the nav: what is open now during the preview.
  * Hidden for the session once dismissed.
  */
 export function BetaBanner() {
@@ -58,8 +58,7 @@ export function BetaBanner() {
         <p className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-0.5 text-xs leading-5 text-muted sm:text-[0.8125rem]">
           <span>
             <span className="font-medium text-fg">{release.label}.</span>
-            <span className="hidden xl:inline"> Workbooks and self-quizzes are open and free.</span>
-            {` The store and CE Library launch in ${release.launch}.`}
+            <span className="hidden md:inline"> Workbooks and self-quizzes are open and free.</span>
           </span>
           <Link
             href="/faq#faq-beta"

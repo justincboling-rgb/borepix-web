@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { trademarkNotice } from "@/lib/site";
 import { BottomTabBar } from "./bottom-tab-bar";
 import { GuestBanner } from "./guest-banner";
 import { MobileTopBar } from "./mobile-top-bar";
@@ -24,6 +25,10 @@ export function AppShell({ children }: { children: ReactNode }) {
         <GuestBanner />
         <main id="main" className="flex-1 pb-[calc(5.5rem_+_env(safe-area-inset-bottom))] lg:pb-0">
           {children}
+          {/* Trademark notice: the app pages name the ARRT exams, so the disclaimer rides on every one of them. */}
+          <footer className="container-x pt-2 pb-8">
+            <p className="max-w-[70ch] text-xs leading-relaxed text-muted">{trademarkNotice}</p>
+          </footer>
         </main>
       </div>
       <BottomTabBar />

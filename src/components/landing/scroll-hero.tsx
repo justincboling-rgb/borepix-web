@@ -22,8 +22,8 @@ import styles from "./hero/scroll-hero.module.css";
 
 type Beat = { from: number; to: number };
 
-// Scroll ranges, aligned to the footage: C-arm (0â€“.27), radiography suite (.34â€“.54),
-// bore close-up and tunnel (.6â€“.8), scanner front (.86â€“1).
+// Scroll ranges, aligned to the footage: C-arm (0–.27), radiography suite (.34–.54),
+// bore close-up and tunnel (.6–.8), scanner front (.86–1).
 const BEATS: Beat[] = [
   { from: 0, to: 0.24 },
   { from: 0.3, to: 0.53 },
@@ -152,8 +152,8 @@ export function ScrollHero() {
         cache.mri = mri;
         if (modalityLabel.current) {
           modalityLabel.current.textContent = mri
-            ? `MRI Â· Bâ‚€ 3.0 T Â· ${larmorMHz(3).toFixed(1)} MHz`
-            : "Radiography Â· Fluoro C-arm";
+            ? `MRI · B₀ 3.0 T · ${larmorMHz(3).toFixed(1)} MHz`
+            : "Radiography · Fluoro C-arm";
         }
       }
       const cue = p < 0.015;
@@ -347,7 +347,7 @@ export function ScrollHero() {
         >
           <span className="flex items-center gap-2">
             <span className="inline-block size-1.5 rounded-full bg-pink shadow-[0_0_10px_2px_rgb(255_0_127/0.8)]" />
-            <span ref={modalityLabel}>Radiography Â· Fluoro C-arm</span>
+            <span ref={modalityLabel}>Radiography · Fluoro C-arm</span>
           </span>
           <span>
             Frame <span ref={frameLabel}>0001 / {FRAME_COUNT}</span>
@@ -385,7 +385,7 @@ export function ScrollHero() {
         <div className="absolute inset-x-0 bottom-0 z-20 pb-[max(env(safe-area-inset-bottom),5svh)] md:pb-[11svh]">
           <div className={cn("container-x", styles.beats)}>
             <div data-beat="0" className={cn(styles.beat, "max-w-2xl")}>
-              <p className="eyebrow">ARRTÂ® registry prep Â· Radiography + MRI</p>
+              <p className="eyebrow">ARRT® registry prep · Radiography + MRI</p>
               <h1
                 id="hero-title"
                 className="mt-4 text-[2.35rem] font-semibold leading-[1.04] tracking-[-0.03em] text-fg sm:text-6xl lg:text-7xl [@media(max-height:560px)]:text-4xl"
@@ -408,18 +408,18 @@ export function ScrollHero() {
             </div>
 
             <div data-beat="1" className={cn(styles.beat, "max-w-xl")}>
-              <p className="eyebrow">Module 01 Â· Registry question bank</p>
+              <p className="eyebrow">Module 01 · Registry question bank</p>
               <h2 className="mt-4 text-4xl font-semibold leading-[1.06] text-fg sm:text-5xl">
                 Every content category. <span className="text-gradient">Every rationale.</span>
               </h2>
               <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-                Patient Care, Safety, Image Production and Procedures: the four areas the ARRTÂ® content specifications
+                Patient Care, Safety, Image Production and Procedures: the four areas the ARRT® content specifications
                 are built on. Each answer explains why it is right, and why the others are not.
               </p>
             </div>
 
             <div data-beat="2" className={cn(styles.beat, "max-w-xl")}>
-              <p className="eyebrow">Module 02 Â· MRI Mastery</p>
+              <p className="eyebrow">Module 02 · MRI Mastery</p>
               <h2 className="mt-4 text-4xl font-semibold leading-[1.06] text-fg sm:text-5xl">
                 Inside the bore, <span className="text-gradient">the physics moves.</span>
               </h2>
@@ -430,7 +430,7 @@ export function ScrollHero() {
             </div>
 
             <div data-beat="3" className={cn(styles.beat, "max-w-xl")}>
-              <p className="eyebrow">Module 03 Â· Exam simulation</p>
+              <p className="eyebrow">Module 03 · Exam simulation</p>
               <h2 className="mt-4 text-4xl font-semibold leading-[1.06] text-fg sm:text-5xl">
                 Walk into the exam <span className="text-gradient">already at home.</span>
               </h2>

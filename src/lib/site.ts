@@ -184,7 +184,7 @@ export const footerLegalLinks: NavLink[] = [
 ];
 
 export const trademarkNotice =
-  "ARRT® is a registered trademark of The American Registry of Radiologic Technologists. Borepix is an independent educational provider and is not affiliated with, sponsored by, or endorsed by ARRT or ASRT.";
+  "Borepix is an independent publication and is not authorized by, sponsored by, or affiliated with The American Registry of Radiologic Technologists®, which is the owner of the trademark ARRT®. Borepix is also independent of ASRT.";
 
 export const educationalNotice =
   "Borepix is a study aid. Workbooks, quizzes and test keys are written by Borepix to reflect current clinical practice; they are not actual registry exam items. Nothing on this site is medical advice or a substitute for your program's clinical training and your facility's policies.";

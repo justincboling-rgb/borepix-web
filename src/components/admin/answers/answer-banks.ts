@@ -168,7 +168,7 @@ function buildGroups(): AnswerGroup[] {
     anchor: "registry-bank",
     title: "Registry prep bank",
     description:
-      "Original practice items written to the ARRT® Radiography and MRI content categories; they are not ARRT exam items. Practice and Mock exam in /app draw from this bank, and the MRI lessons reuse some items as lesson checks (noted on the item).",
+      "Original practice items written to the ARRT® Radiography and MRI content categories; they are not ARRT® exam items. Practice and Mock exam in /app draw from this bank, and the MRI lessons reuse some items as lesson checks (noted on the item).",
     sections: TRACKS.map((track) => {
       const items = bankItemsFor(track).map((q, i) =>
         questionItem(q, i, [CATEGORY_LABEL[q.category], q.topic, difficultyTag(q.difficulty)], lessonChecks.get(q.id) ?? []),

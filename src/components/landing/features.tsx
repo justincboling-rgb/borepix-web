@@ -106,7 +106,7 @@ export function Features() {
             icon={ListChecks}
             label="Question bank"
             title="Exam-style questions with full rationales"
-            description="Original Radiography and MRI questions, written to the ARRT content categories. Every answer comes with a full rationale, so each miss teaches you something."
+            description="Original Radiography and MRI questions, written to the ARRT® content categories. Every answer comes with a full rationale, so each miss teaches you something."
             visual={<QuestionVignette />}
             className="md:col-span-2"
             bodyClassName={cn(split, "md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-start")}

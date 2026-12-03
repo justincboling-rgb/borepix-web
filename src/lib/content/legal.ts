@@ -62,7 +62,7 @@ const terms: LegalDoc = {
   description:
     "The agreement between you and Borepix for using the Borepix website, store, web app and mobile app, including test keys, CE Library passes, automatic renewal and acceptable use.",
   summary: [
-    "Borepix is an educational provider for Radiologic Technologists. It is independent and not affiliated with ARRT® or ASRT.",
+    "Borepix is an educational provider for Radiologic Technologists. It is independent and not affiliated with the ARRT® or ASRT.",
     "Workbooks and self-quizzes are free. Test keys, suites, CE Library passes and app licenses are sold in the store and delivered as license keys.",
     `Test keys and app licenses are one-time purchases. The ${cePass.name} renews at ${cePassPrice} per year until you cancel. You can cancel anytime.`,
     "Use Borepix for your own study. Do not share your account or keys, copy the question banks, or post real exam content.",
@@ -148,7 +148,7 @@ const terms: LegalDoc = {
         list(
           "Share, sell or transfer your account or your access.",
           "Copy, bulk-download, scrape or redistribute questions, rationales, flashcards, lessons or other content.",
-          "Post, share or ask for recalled items or other confidential content from actual ARRT examinations.",
+          "Post, share or ask for recalled items or other confidential content from actual ARRT® examinations.",
           "Use Borepix content to build or train another product, including an AI model.",
           "Enter protected health information, patient identifiers or identifiable patient images anywhere in the Service.",
           "Probe, disrupt or bypass the Service's security, or access it with bots or other automated tools.",
@@ -185,7 +185,7 @@ const terms: LegalDoc = {
       heading: "A study aid, not a guarantee",
       blocks: [
         p(
-          "Borepix helps you prepare. It does not guarantee that you will pass any exam or earn any credential. Readiness scores and analytics reflect only your answers inside Borepix. They are estimates, not official scores or predictions from ARRT.",
+          "Borepix helps you prepare. It does not guarantee that you will pass any exam or earn any credential. Readiness scores and analytics reflect only your answers inside Borepix. They are estimates, not official scores or predictions from the ARRT®.",
         ),
         p("Nothing in the Service is medical advice. The Educational Disclaimer explains the limits of what Borepix teaches."),
       ],
@@ -195,7 +195,7 @@ const terms: LegalDoc = {
       heading: "Third-party names",
       blocks: [
         p(
-          "Names such as ARRT are used only to describe the exams Borepix helps you prepare for. That use does not mean their owners sponsor or endorse Borepix. See the Trademark Notice.",
+          "Names such as ARRT® are used only to describe the exams Borepix helps you prepare for. That use does not mean their owners sponsor or endorse Borepix. See the Trademark Notice.",
         ),
       ],
     },
@@ -616,9 +616,9 @@ const disclaimer: LegalDoc = {
   slug: "disclaimer",
   title: TITLE.disclaimer,
   description:
-    "Borepix is an independent educational tool for Radiologic Technologists and registry exam preparation only. It is not affiliated with ARRT®, does not use real exam items, is not clinical or diagnostic advice, and does not guarantee that anyone will pass a board exam.",
+    "Borepix is an independent educational tool for Radiologic Technologists and registry exam preparation only. It is not affiliated with the ARRT®, does not use real exam items, is not clinical or diagnostic advice, and does not guarantee that anyone will pass a board exam.",
   summary: [
-    "Borepix is an independent educational tool for Radiologic Technologists, built for registry exam preparation and continuing education only. It is not affiliated with, sponsored by, or endorsed by ARRT®.",
+    "Borepix is an independent educational tool for Radiologic Technologists, built for registry exam preparation and continuing education only. It is an independent publication and is not authorized by, sponsored by, or affiliated with The American Registry of Radiologic Technologists®, which is the owner of the trademark ARRT®.",
     "Every practice question is written by Borepix. None are actual exam items.",
     "Nothing here is clinical or diagnostic advice, and nothing replaces your clinical training, your supervising physician or physicist, or your facility's policies.",
     "Borepix does not guarantee that you will pass any board or registry exam, and no pass rate is promised or implied. Continuing education credit is recorded only for a passing test-key submission.",
@@ -631,10 +631,10 @@ const disclaimer: LegalDoc = {
     },
     {
       id: "independence",
-      heading: "Independent from ARRT",
+      heading: "Independent from the ARRT®",
       blocks: [
         p(
-          "Borepix is not affiliated with, sponsored by, or endorsed by The American Registry of Radiologic Technologists (ARRT). ARRT does not review or approve Borepix content. Only ARRT determines eligibility, administers its registry examinations and awards its credentials. The Trademark Notice lists the trademarks involved.",
+          "Borepix is an independent publication and is not authorized by, sponsored by, or affiliated with The American Registry of Radiologic Technologists®, which is the owner of the trademark ARRT®. The ARRT® does not review or approve Borepix content. Only the ARRT® determines eligibility, administers its registry examinations and awards its credentials. The Trademark Notice lists the trademarks involved.",
         ),
       ],
     },
@@ -646,7 +646,7 @@ const disclaimer: LegalDoc = {
           "Borepix questions, rationales and mock exams are written by Borepix to reflect the published content areas and question style of the registry exams. They are not actual exam items, they are not recalled from anyone's exam, and you should not expect to see them on test day. Mock exam scores show how you did on Borepix questions only.",
         ),
         p(
-          "Do not share or seek real exam content. Sharing confidential exam material can violate ARRT's rules and put your credential at risk.",
+          "Do not share or seek real exam content. Sharing confidential exam material can violate the rules of the ARRT® and put your credential at risk.",
         ),
       ],
     },
@@ -655,7 +655,7 @@ const disclaimer: LegalDoc = {
       heading: "Exam details can change",
       blocks: [
         p(
-          "Where Borepix describes exam structure, such as content categories, item counts or time limits, it relies on ARRT's published materials as of the date we checked them. ARRT can change its content specifications and exam format at any time. Confirm current details at https://www.arrt.org before you test.",
+          "Where Borepix describes exam structure, such as content categories, item counts or time limits, it relies on the published materials of the ARRT® as of the date we checked them. The ARRT® can change its content specifications and exam format at any time. Confirm current details at https://www.arrt.org before you test.",
         ),
       ],
     },
@@ -664,7 +664,7 @@ const disclaimer: LegalDoc = {
       heading: "No guarantee of results",
       blocks: [
         p(
-          "Your result depends on your preparation, your program and the exam itself. Borepix does not guarantee that you will pass any board or registry exam or reach any score, and we do not advertise or imply a pass rate. Readiness indicators, quiz scores and analytics are estimates based only on your answers in Borepix. They are not official scores and not predictions from ARRT.",
+          "Your result depends on your preparation, your program and the exam itself. Borepix does not guarantee that you will pass any board or registry exam or reach any score, and we do not advertise or imply a pass rate. Readiness indicators, quiz scores and analytics are estimates based only on your answers in Borepix. They are not official scores and not predictions from the ARRT®.",
         ),
       ],
     },
@@ -721,8 +721,8 @@ const trademarks: LegalDoc = {
   description:
     "Who owns the trademarks mentioned on Borepix, how Borepix refers to them, and how to report a trademark or copyright concern.",
   summary: [
-    "ARRT® is a registered trademark of The American Registry of Radiologic Technologists.",
-    "Borepix is independent and is not affiliated with, sponsored by, or endorsed by ARRT.",
+    "ARRT® and The American Registry of Radiologic Technologists® are registered trademarks owned by The American Registry of Radiologic Technologists.",
+    "Borepix is an independent publication and is not authorized by, sponsored by, or affiliated with The American Registry of Radiologic Technologists®, which is the owner of the trademark ARRT®.",
     "Borepix and the bp monogram are trademarks of Borepix.",
     `To report a trademark or copyright concern, email ${email}.`,
   ],
@@ -740,7 +740,7 @@ const trademarks: LegalDoc = {
       heading: "How Borepix uses these names",
       blocks: [
         p(
-          "Borepix uses names such as ARRT, and exam names such as Radiography and Magnetic Resonance Imaging, only to describe the exams its study materials help you prepare for. This descriptive use does not mean that any owner sponsors, endorses or reviews Borepix.",
+          "Borepix uses names such as ARRT®, and exam names such as Radiography and Magnetic Resonance Imaging, only to describe the exams its study materials help you prepare for. This descriptive use does not mean that any owner sponsors, endorses or reviews Borepix.",
         ),
       ],
     },
